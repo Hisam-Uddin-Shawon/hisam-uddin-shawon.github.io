@@ -47,6 +47,11 @@ header li a{display:inline-block;padding:7px 0;overflow-wrap:anywhere}
 .fig button[aria-pressed=true]{background:#fff;color:#1b365d}
 .fig .note{font-size:15px;max-width:none;margin-top:10px}
 
+/* Portrait in the hero */
+.photo{display:block;width:clamp(170px,19vw,240px);height:auto;aspect-ratio:4/5;object-fit:cover;background:#fff;margin-bottom:14px}
+@media(min-width:801px){header .aff{justify-self:end}}
+@media(max-width:800px){.photo{width:170px;margin-top:12px}}
+
 /* Research interests */
 .int{list-style:none;padding:0;font-size:clamp(20px,2.2vw,25px);line-height:1.35}
 .int li{padding:12px 0;border-bottom:1px solid var(--line)}
