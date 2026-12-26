@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hisam Uddin</title>
+<meta name="claude:search" content="Academic portfolio of an electronics and communication engineering student. Shows research interests, a thesis on respiratory sound classification with a Time-Series Transformer, a submitted 6G survey, projects with code links, education and contact links. The thesis section has an interactive figure of a sound cut into patches and a confusion matrix. White page with navy header and serif type. The CV can be read on the page or downloaded as a PDF. Also: personal website, researcher homepage, online CV.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hisam Uddin, electronics and communication engineering, Khulna University. Signal processing, Transformers and wireless communication.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<div class="top"><a class="id" href="#top">&lt;/shawon599&gt;</a>
+<nav aria-label="Sections"><a href="#top">Home</a><a href="#thesis">Thesis</a><a href="#paper">Paper</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></div>
+<header class="band" id="top"><div><h1><small>Hello, I am</small> Hisam Uddin</h1>
+<p>I study electronics and communication engineering. I work on Transformer models for signals, and I want to bring them to wireless communication.</p><div class="btns"><a href="#cv">View CV</a><a href="#projects">Projects</a></div></div>
+<div class="aff"><b>Undergraduate student</b><span>Electronics and Communication Engineering Discipline</span><span>Khulna University, Bangladesh</span></div></header>
+
+<section class="band two" id="interests" style="border:0"><h2>Research interests</h2><ul class="int">
+<li>Wireless communication and digital signal processing</li>
+<li>Transformer and Time-Series Transformer (TST) models for signal and time-series data</li>
+<li>Deep learning for communication systems and biomedical signals</li></ul></section>
+
+<section class="band" id="thesis"><div><h2>Undergraduate thesis</h2><p class="t">Respiratory Disease Detection from Respiratory Audio Signals Using a Time-Series Transformer</p>
+<p class="soft" style="margin-top:8px">Joint thesis with Alok Sah. Supervisor: Dr. Md. Nazmul Hasan, ECE Discipline, Khulna University.</p></div>
+<div class="fig"><div class="bar"><p>How the model reads a breath: the sound is cut into patches, and each patch becomes one column of frequencies.</p>
+<div role="group" aria-label="Patch length"><button id="p25" aria-pressed="true">25 ms patches</button><button id="p125" aria-pressed="false">125 ms patches</button></div></div>
+<canvas id="breath" role="img" aria-label="A synthetic breath waveform with crackles and a wheeze, above its spectrogram divided into patches"></canvas>
+<p class="note">Synthetic sound, drawn for illustration. Longer patches blur the short crackles; the steady wheeze stays visible.</p></div>
+<div class="split"><div>
+<p>Wheezes and crackles are lung sounds that can point to respiratory disease. We trained a small Transformer from scratch, with about 71 thousand parameters and no pretraining, to sort breathing cycles into four classes: normal, wheeze, crackle and both.</p>
+<p>The data is the public ICBHI 2017 database. We used 6,654 breathing cycles, and no patient appears in more than one of the training, validation and test sets.</p>
+<p>We changed two things and kept the rest fixed: the patch length, and whether each patch enters as raw samples or as 64 log-mel values.</p>
+<p><a href="https://github.com/Hisam-Uddin-Shawon/respiratory-sound-tst">Code and full results on GitHub</a></p></div>
+<div><h3>Log-mel input scored higher than raw audio at both patch lengths</h3>
+<p class="soft">Test macro F1, mean of three random seeds</p>
+<div class="r"><span>Raw, 125 ms</span><i style="width:62%"></i><b>0.248</b></div>
+<div class="r"><span>Raw, 25 ms</span><i style="width:71.5%"></i><b>0.286</b></div>
+<div class="r"><span>Log-mel, 125 ms</span><i style="width:76.25%"></i><b>0.305</b></div>
+<div class="r b"><span>Log-mel, 25 ms</span><i style="width:81.25%"></i><b>0.325</b></div>
+<p class="soft" style="margin-top:16px">Bars run from 0 to 0.4. Standard deviations are 0.015 to 0.031. The model still misses most wheezes, so this is a research study and not a diagnostic tool.</p></div></div>
+
+<div class="split"><div><h3>From recording to class</h3><ol class="how">
+<li><b>Recordings</b><span>920 files from 126 patients</span></li><li><b>Resample and cut</b><span>4 kHz, one clip per breathing cycle</span></li><li><b>Normalize and split</b><span>60 / 20 / 20, by patient</span></li><li><b>Patches</b><span>25 or 125 ms, 64 log-mel values each</span></li><li class="m"><b>Transformer encoder</b><span>2 layers, 4 heads, width 64</span></li><li class="m"><b>Masked mean pooling</b><span>Padding is ignored</span></li><li class="m"><b>Classifier</b><span>Normal, wheeze, crackle or both</span></li></ol></div>
+<div><h3>Normal and crackle are recognised best; wheeze is often taken for normal</h3><p class="soft">Rows are the true class, columns the predicted class. Share of each row.</p>
+<table class="cm"><thead><tr><td style="background:none;height:0"></td><th scope="col">Normal</th><th scope="col">Wheeze</th><th scope="col">Crackle</th><th scope="col">Both</th></tr></thead><tbody><tr><th scope="row">Normal</th><td class="d k" style="--v:0.655">65%</td><td class="" style="--v:0.140">14%</td><td class="" style="--v:0.172">17%</td><td class="" style="--v:0.033">3%</td></tr><tr><th scope="row">Wheeze</th><td class="k" style="--v:0.544">54%</td><td class="d" style="--v:0.111">11%</td><td class="" style="--v:0.211">21%</td><td class="" style="--v:0.133">13%</td></tr><tr><th scope="row">Crackle</th><td class="" style="--v:0.346">35%</td><td class="" style="--v:0.135">13%</td><td class="d k" style="--v:0.472">47%</td><td class="" style="--v:0.047">5%</td></tr><tr><th scope="row">Both</th><td class="" style="--v:0.225">23%</td><td class="" style="--v:0.197">20%</td><td class="" style="--v:0.352">35%</td><td class="d" style="--v:0.225">23%</td></tr></tbody></table><p class="soft">One run of the 25 ms log-mel model on 1,216 test cycles from 26 unseen patients.</p></div></div></section>
+
+<section class="band two" id="paper"><h2>Submitted paper</h2><div><h3>Towards Cognitive ISAC in 6G Networks with Agentic AI and LLMs: A Comprehensive Survey</h3>
+<p style="margin-top:8px">Co-author. Submitted to <em>Digital Communications and Networks</em> (Elsevier).</p>
+<p class="soft" style="margin-top:8px">ISAC, integrated sensing and communication, uses the same radio signals to carry data and to sense the surroundings.</p></div></section>
+
+<section class="band two" id="projects"><h2>Projects</h2><div class="items">
+<article><h3>Zoe, a desktop assistant for Bangla and English</h3><p>Takes typed, spoken or phone commands in Bangla, English or Banglish and carries them out on a Windows PC: opening apps and files, setting reminders, starting WhatsApp calls and queueing Google Colab notebooks. A local classifier (character n-gram TF-IDF and logistic regression) handles commands offline, and the Gemini API handles conversation and longer plans.</p><p class="soft">Personal project in Python, scikit-learn and Google Apps Script, developed with AI assistance.</p><p><a href="https://github.com/Hisam-Uddin-Shawon/zoe-ai-assistant">Code for Zoe on GitHub</a></p></article>
+<article><h3>Automatic face recognition system</h3><p>An Arduino-based application that detects a face and matches it against a stored database.</p><p class="soft">Team project, Microprocessor and Embedded Systems course.</p></article>
+<article><h3>Automatic battery charging and health monitoring</h3><p>Monitors battery health, connects the charger when the battery is low and disconnects it at full charge.</p><p class="soft">Team project, Power Electronics course.</p></article></div></section>
+
+<section class="band two" id="education"><h2>Education</h2><dl>
+<div><dt>B.Sc. in Electronics and Communication Engineering</dt><dd class="g">3.73 / 4.00</dd><dd>Khulna University. CGPA through the 7th semester.</dd><dd class="y soft">Expected 2026</dd></div>
+<div><dt>Higher Secondary Certificate, Science</dt><dd class="g">5.00 / 5.00</dd><dd>Narsingdi Presidency College</dd><dd class="y soft">2021</dd></div>
+<div><dt>Secondary School Certificate, Science</dt><dd class="g">4.06 / 5.00</dd><dd>Sadasadi High School</dd><dd class="y soft">2019</dd></div></dl></section>
+
+<section class="band two" id="experience"><h2>Experience</h2><div class="items">
+<article><h3>Sakura Science Exchange Program, Japan</h3><p class="soft">September 2024, hosted by the University of Yamanashi</p><p>Took part in the short-term exchange run by the Japan Science and Technology Agency (JST) for young people in science and technology. Now a member of its alumni association, the Sakura Science Club.</p></article>
+<article><h3>General Secretary, Router</h3><p class="soft">ECE Discipline club, Khulna University. January 2026 to present</p><p>Help lead the club, which introduces students to new technologies, and support peer teaching of programming and hands-on projects.</p></article></div></section>
+
+<section class="band two" id="skills"><h2>Skills</h2><dl>
+<div><dt>Programming</dt><dd>Python, C, C++, Java, MATLAB</dd></div>
+<div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, librosa</dd></div>
+<div><dt>Data analysis</dt><dd>NumPy, Pandas, Matplotlib, RStudio, Biblioshiny</dd></div>
+<div><dt>Web</dt><dd>HTML, CSS, JavaScript</dd></div>
+<div><dt>Tools</dt><dd>Git, GitHub, LaTeX, Microsoft Office</dd></div>
+<div><dt>Languages</dt><dd>Bangla (native), English (fluent)</dd></div></dl></section>
+
+<section class="band two" id="cv"><div><h2>Curriculum vitae</h2><p style="margin-top:10px">Two pages, A4.</p><div class="btns"><button id="cvview">Read here</button><a id="cvdl" href="Hisam_Uddin_CV.pdf" download="Hisam_Uddin_CV.pdf">Download PDF</a></div><p id="cvmsg" class="soft" role="status" style="margin-top:10px"></p></div>
+<div class="pages"><button data-cv aria-label="Open CV, page 1"><img src="cv-1.png" alt="First page of the CV" width="1075" height="1520" loading="lazy"></button><button data-cv aria-label="Open CV, page 2"><img src="cv-2.png" alt="Second page of the CV" width="1075" height="1520" loading="lazy"></button></div></section>
+<dialog id="cvbox" aria-label="Curriculum vitae"><div class="x"><b>Hisam Uddin, CV</b><button id="cvclose">Close</button></div><img src="cv-1.png" alt="CV page 1" loading="lazy"><img src="cv-2.png" alt="CV page 2" loading="lazy"></dialog>
+
+<footer id="contact"><div class="band f2"><div class="reach">
+<a href="https://maps.google.com/?q=Khulna+University+Khulna"><span class="ic" aria-hidden="true"><svg viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg></span><span><small>Electronics and Communication Engineering Discipline</small>Khulna University, Khulna</span></a>
+<a href="https://wa.me/8801968096890" aria-label="WhatsApp +880 1968-096890"><span class="ic" aria-hidden="true"><svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></span><span><small>WhatsApp</small>+880 1968-096890</span></a>
+<a href="mailto:hisamuddin599@gmail.com"><span class="ic" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg></span>hisamuddin599@gmail.com</a></div>
+<div><h2>A little about me</h2><p>I am an undergraduate in Electronics and Communication Engineering at Khulna University. For our joint thesis, we built a small Time-Series Transformer for lung sounds. I am now looking for a master’s position in communication and signal processing.</p>
+<div class="soc"><a href="https://github.com/Hisam-Uddin-Shawon" aria-label="GitHub"><span class="ic" aria-hidden="true"><svg viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span></a><a href="https://www.linkedin.com/in/shawon599/" aria-label="LinkedIn"><span class="ic" aria-hidden="true"><svg viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></span></a><a href="https://www.facebook.com/Shawon599/" aria-label="Facebook"><span class="ic" aria-hidden="true"><svg viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg></span></a><a href="https://x.com/Shawon599" aria-label="X"><span class="ic" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></span></a></div></div></div>
+<div class="end">© 2026 Hisam Uddin</div></footer>
+
+<script src="script.js"></script></body></html>
